@@ -1,0 +1,14 @@
+:root {
+  --black: #252525;
+  --purple: #6c63ff;
+  --white: #f7f7f7;
+}
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Kanit';
+}
