@@ -4,6 +4,7 @@ import trashSVG from '../assets/trash.svg';
 import addSVG from '../assets/plus.svg';
 import emptySVG from '../assets/Detective-check-footprint 1.svg';
 import emptyDarkSVG from '../assets/Detective-check-footprint1-dark.svg';
+
 const Body = ({
   isDark,
   todos,
@@ -12,9 +13,10 @@ const Body = ({
   setInput,
   setShowForm,
   showForm,
-  setTodos,
+  onToggle,
+  onDelete,
 }) => {
-  function handleSHow() {
+  function handleShow() {
     setShowForm(true);
   }
 
@@ -28,25 +30,28 @@ const Body = ({
                 key={item.id}
                 title={item.title}
                 isDark={isDark}
-                setTodos={setTodos}
-                status={item.status}
+                completed={item.completed}
                 id={item.id}
+                onToggle={onToggle}
+                onDelete={onDelete}
               />
             ))}
           </ul>
         ) : (
           <ul className={isDark ? styled.emptyDark : styled.empty}>
-            <img src={isDark ? emptyDarkSVG : emptySVG} alt='emptySVG' />
+            <img src={isDark ? emptyDarkSVG : emptySVG} alt="emptySVG" />
             <h2>Empty...</h2>
           </ul>
         )}
+
         <ButtonList
           className={styled.plus}
           svg={addSVG}
-          alt='addSVG'
-          onClick={handleSHow}
+          alt="addSVG"
+          onClick={handleShow}
         />
       </div>
+
       {showForm && (
         <AddTodos
           setShowForm={setShowForm}
@@ -54,7 +59,6 @@ const Body = ({
           showForm={showForm}
           setInput={setInput}
           input={input}
-          todos={todos}
           onAddTodo={onClick}
         />
       )}
@@ -70,37 +74,37 @@ function ButtonList({ svg, alt, className, onClick }) {
   );
 }
 
-function Item({ isDark, title, setTodos, status, id }) {
-  function handleChecked(id) {
-    setTodos((todo) =>
-      todo.map((item) =>
-        item.id === id ? { ...item, status: !item.status } : item
-      )
-    );
-  }
+function Item({ isDark, title, completed, id, onToggle, onDelete }) {
   return (
     <li className={styled.item}>
       <div className={styled.left_section}>
         <div className={styled.checkBox}>
           <label className={styled.box}>
             <input
-              type='checkbox'
-              checked={status}
-              onChange={() => handleChecked(id)}
+              type="checkbox"
+              checked={completed}
+              onChange={() => onToggle(id)}
             />
             <span className={styled.checkmark}></span>
           </label>
         </div>
+
         <label
           className={isDark ? styled.darkTitle : styled.title}
-          style={status ? { textDecoration: 'line-through' } : {}}
+          style={completed ? { textDecoration: 'line-through' } : {}}
         >
           {title}
         </label>
       </div>
+
       <div className={styled.right_section}>
-        <ButtonList className={styled.actions} svg={editSVG} alt='edit' />
-        <ButtonList className={styled.actions} svg={trashSVG} alt='trash' />
+        <ButtonList className={styled.actions} svg={editSVG} alt="edit" />
+        <ButtonList
+          className={styled.actions}
+          svg={trashSVG}
+          alt="trash"
+          onClick={() => onDelete(id)}
+        />
       </div>
     </li>
   );
@@ -123,21 +127,23 @@ function AddTodos({
         <div className={isDark ? styled.darkInput : styled.input}>
           <label>NEW NOTE</label>
           <input
-            type='text'
-            placeholder='Input your note...'
+            type="text"
+            placeholder="Input your note..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
           />
         </div>
+
         <div className={styled.buttons}>
           <button
-            type='button'
+            type="button"
             onClick={() => setShowForm(false)}
             className={isDark ? styled.darkCancel : styled.cancel}
           >
             CANCEL
           </button>
-          <button type='submit' className={styled.submit}>
+
+          <button type="submit" className={styled.submit}>
             APPLY
           </button>
         </div>
